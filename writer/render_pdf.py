@@ -30,8 +30,17 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (CondPageBreak, KeepTogether, ListFlowable, ListItem,
-                                Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
+from reportlab.platypus import (
+    CondPageBreak,
+    KeepTogether,
+    ListFlowable,
+    ListItem,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 from reportlab.platypus.flowables import HRFlowable
 
 FONT_DIR = "/usr/share/fonts/truetype/crosextra"
@@ -96,7 +105,7 @@ def build_cv(spec, out):
         if "paragraph" in sec:
             flow += [KeepTogether(head + [Paragraph(t(sec["paragraph"]), st["body"])])]
         elif "lines" in sec:
-            flow += [KeepTogether(head + [Paragraph(label_line(l), st["body"]) for l in sec["lines"]])]
+            flow += [KeepTogether(head + [Paragraph(label_line(line), st["body"]) for line in sec["lines"]])]
         else:
             first = True
             for e in sec["entries"]:
@@ -176,7 +185,8 @@ def build_classic(spec, out):
     lead = size * 1.18
     margin = spec.get("margin_in", 0.6) * 72
     width = A4[0] - 2 * margin
-    P = lambda name, **kw: ParagraphStyle(name, **{"fontName": reg, "fontSize": size, "leading": lead, **kw})
+    def P(name, **kw):
+        return ParagraphStyle(name, **{"fontName": reg, "fontSize": size, "leading": lead, **kw})
     st = {
         "name": P("name", fontName=bold, fontSize=size + 7, leading=size + 10, alignment=TA_CENTER),
         "contact": P("contact", alignment=TA_CENTER),
@@ -205,7 +215,7 @@ def build_classic(spec, out):
             flow.append(KeepTogether(head + [Paragraph(t(sec["paragraph"]), st["line"])]))
             continue
         if "lines" in sec:
-            flow.append(KeepTogether(head + [Paragraph(label_line(l), st["line"]) for l in sec["lines"]]))
+            flow.append(KeepTogether(head + [Paragraph(label_line(line), st["line"]) for line in sec["lines"]]))
             continue
         first = True
         for e in sec["entries"]:

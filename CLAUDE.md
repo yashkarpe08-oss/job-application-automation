@@ -30,4 +30,5 @@ job-scout  ->  job-evaluator  ->  application-writer  ->  (you apply)  ->  follo
 Follow-up Sent, Interview, Offer, Rejected, Skipped, Withdrawn, Ghosted.
 Setting Applied fills Date Applied and sets Follow-up Due 7 days later (`FOLLOW_UP_DAYS`).
 
-Tests: `python -m pytest -q`
+Tests: `python3 -m pytest -q`  ·  Lint: `python3 -m ruff check .`
+Cloud sessions install the Python dependencies automatically via `.claude/hooks/session-start.sh`.

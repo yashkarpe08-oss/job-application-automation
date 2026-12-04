@@ -96,7 +96,7 @@ def create_workbook(path: Path) -> None:
     ws.title = "Applications"
     ws.append(HEADERS)
     header_fill = PatternFill("solid", fgColor="1F3864")
-    for i, (name, width) in enumerate(COLUMNS, start=1):
+    for i, (_name, width) in enumerate(COLUMNS, start=1):
         cell = ws.cell(row=1, column=i)
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = header_fill
@@ -134,7 +134,8 @@ def create_workbook(path: Path) -> None:
     ws.conditional_formatting.add(
         f"{due_col}2:{due_col}{MAX_ROWS}",
         FormulaRule(
-            formula=[f'AND({due_col}2<>"",{due_col}2<=TODAY(),OR(${status_col}2="Applied",${status_col}2="Follow-up Sent"))'],
+            formula=[f'AND({due_col}2<>"",{due_col}2<=TODAY(),'
+                     f'OR(${status_col}2="Applied",${status_col}2="Follow-up Sent"))'],
             font=Font(bold=True, color="C00000"),
         ),
     )
@@ -166,11 +167,12 @@ def create_workbook(path: Path) -> None:
         value=f'=IFERROR((COUNTIF({rng_status},"Interview")+COUNTIF({rng_status},"Offer"))/B{sent_row},0)',
     ).number_format = "0%"
     row += 1
+    due_rng = f"Applications!${due_col}$2:${due_col}${MAX_ROWS}"
     dash.cell(row=row, column=1, value="Follow-ups overdue")
     dash.cell(
         row=row, column=2,
-        value=(f"=COUNTIFS(Applications!${due_col}$2:${due_col}${MAX_ROWS},\"<=\"&TODAY(),{rng_status},\"Applied\")"
-               f"+COUNTIFS(Applications!${due_col}$2:${due_col}${MAX_ROWS},\"<=\"&TODAY(),{rng_status},\"Follow-up Sent\")"),
+        value=(f"=COUNTIFS({due_rng},\"<=\"&TODAY(),{rng_status},\"Applied\")"
+               f"+COUNTIFS({due_rng},\"<=\"&TODAY(),{rng_status},\"Follow-up Sent\")"),
     )
     row += 1
     fit_rng = f"Applications!${fit_col}$2:${fit_col}${MAX_ROWS}"
